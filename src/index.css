@@ -1,0 +1,77 @@
+/* Tailwind CSS v4 – one import brings in everything. */
+@import "tailwindcss";
+
+/* Dark mode is controlled by a "dark" class on <html> (see hooks/useTheme.js). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Reusable component classes, declared with @utility so they can be
+   combined with @apply and variants (hover:, dark:). Using them keeps the JSX short:
+   <div className="card"> instead of a long list of utility classes.
+   --------------------------------------------------------------------------- */
+@utility card {
+  @apply rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm transition-colors
+    dark:border-slate-800 dark:bg-slate-900;
+}
+@utility card-title {
+  @apply mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400;
+}
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium
+    transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500
+    disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
+}
+@utility btn-primary {
+  @apply btn bg-indigo-600 text-white shadow-sm hover:bg-indigo-500;
+}
+@utility btn-secondary {
+  @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50
+    dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
+}
+@utility btn-danger {
+  @apply btn bg-rose-600 text-white hover:bg-rose-500;
+}
+@utility btn-ghost {
+  @apply btn px-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800;
+}
+@utility icon-btn {
+  @apply inline-flex cursor-pointer items-center justify-center rounded-lg p-2 text-slate-500 transition-colors
+    hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-indigo-500
+    dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100;
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs transition
+    placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 focus:outline-none
+    dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:[color-scheme:dark];
+}
+@utility label {
+  @apply mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400;
+}
+
+/* Charts: the card's background color, used as a 2px gap between stacked bar
+   segments and as a ring around donut slices, so neighbouring colors never touch. */
+:root { --chart-surface: #ffffff; }
+.dark { --chart-surface: #0f172a; }
+.chart-gap .recharts-bar-rectangle path,
+.chart-gap .recharts-pie-sector path {
+  stroke: var(--chart-surface);
+  stroke-width: 2px;
+}
+/* No focus box around the chart when it is clicked */
+.recharts-wrapper:focus,
+.recharts-surface:focus { outline: none; }
+
+/* Smooth fade/scale-in for dialogs */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+.animate-pop-in { animation: pop-in 160ms ease-out; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-fade-in { animation: fade-in 160ms ease-out; }
